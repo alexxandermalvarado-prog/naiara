@@ -1,1 +1,112 @@
-index.html
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Naiara ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Georgia,serif;
+ text-align:center;color:#fff3df;
+ background:linear-gradient(145deg,#35000d,#850e25,#26000a);
+ padding:25px 14px;
+}
+h1{color:#f5d58b;font-size:35px}
+.intro{font-size:17px;line-height:1.6}
+.grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px;max-width:520px;margin:28px auto;
+}
+.door{
+ border:1px solid #e6bd69;border-radius:12px;
+ background:linear-gradient(145deg,#b51d38,#5b071b);
+ color:#ffe5a8;min-height:85px;font-size:25px;
+ cursor:pointer;box-shadow:0 4px 12px #160008;
+}
+.door span{display:block;font-size:12px;margin-top:7px}
+#message{
+ display:none;max-width:480px;margin:20px auto;
+ padding:25px;background:#fff0d7;color:#671025;
+ border:2px solid #e6bd69;border-radius:16px;
+ line-height:1.7;
+}
+#message h2{color:#a20e32}
+.close{
+ background:#790d28;color:white;border:0;
+ padding:12px 24px;border-radius:20px;font-size:15px;
+}
+footer{color:#f4d18a;margin:30px 0}
+</style>
+</head>
+<body>
+<h1>Para Naiara ❤️</h1>
+<p class="intro">
+25 puertas, 25 pequeñas sorpresas.<br>
+Cada día hay un motivo para sonreír.<br>
+<strong>Con cariño, para vos.</strong>
+</p>
+
+<div class="grid" id="grid"></div>
+
+<div id="message">
+<h2 id="title"></h2>
+<p id="content"></p>
+<button class="close" onclick="closeMessage()">Cerrar ❤️</button>
+</div>
+
+<footer>Hecho con amor para Naiara ✨</footer>
+
+<script>
+const surprises = [
+["Una sonrisa","Si pudiera regalarte algo hoy, sería la posibilidad de verte sonreír todos los días."],
+["Un recuerdo","Hay momentos pequeños que terminan convirtiéndose en los recuerdos más grandes."],
+["Una promesa","Prometo seguir cuidando cada detalle que haga especial lo nuestro."],
+["Un abrazo","Hoy te regalo un abrazo de esos que hacen que el mundo se quede quieto."],
+["Tu belleza","No hay día en que no encuentre algo nuevo que me guste de vos."],
+["Una cita","Tenemos pendiente una cita, muchas risas y un montón de momentos juntos."],
+["Una canción","Ojalá cada vez que escuches una canción bonita te acuerdes un poquito de mí."],
+["Mi deseo","Deseo que la vida te regale tantas alegrías como las que vos merecés."],
+["Una aventura","Todavía nos quedan lugares por conocer y caminos por recorrer."],
+["Un detalle","No hace falta una fecha especial para recordarte lo importante que sos."],
+["Tu mirada","Hay miradas que dicen más que mil palabras. La tuya es una de ellas."],
+["Un mimo","Hoy te merecés todos los mimos del mundo."],
+["Un secreto","Mi secreto es que siempre encuentro una razón más para elegirte."],
+["Un futuro","Me ilusiona pensar en todas las cosas lindas que todavía podemos vivir."],
+["Una flor","Si fueras una flor, elegiría cuidarte todos los días."],
+["Una risa","Quiero seguir siendo parte de esas risas que te hacen doler la panza."],
+["Un deseo","Que nunca te falten motivos para sentirte querida y valorada."],
+["Una tarde","Una tarde con vos puede ser mejor que cualquier plan extraordinario."],
+["Un gracias","Gracias por cada momento, cada charla y cada sonrisa compartida."],
+["Una caricia","Te mando una caricia suave y un beso enorme."],
+["Un recuerdo más","Quiero que sigamos creando recuerdos que algún día nos hagan sonreír."],
+["Mi elección","Entre tantas casualidades, qué lindo que nuestros caminos se hayan cruzado."],
+["Una sorpresa","La próxima sorpresa espero poder dártela personalmente."],
+["Un beso","Te guardo un beso de esos que no necesitan explicación."],
+["Para siempre","No sé qué traerá cada día, pero sí sé que quiero llenarlo de detalles bonitos."]
+];
+
+const grid=document.getElementById("grid");
+
+surprises.forEach((item,i)=>{
+ const b=document.createElement("button");
+ b.className="door";
+ b.innerHTML="🎁<span>Puerta "+(i+1)+"</span>";
+ b.onclick=()=>{
+  document.getElementById("title").textContent=item[0];
+  document.getElementById("content").textContent=item[1];
+  document.getElementById("message").style.display="block";
+  document.getElementById("message").scrollIntoView({behavior:"smooth"});
+ };
+ grid.appendChild(b);
+});
+
+function closeMessage(){
+ document.getElementById("message").style.display="none";
+}
+</script>
+</body>
+</html>
+
